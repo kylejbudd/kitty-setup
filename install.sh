@@ -69,7 +69,7 @@ step "kitty config → ~/.config/kitty"
 KD="$HOME/.config/kitty"
 backup "$KD"
 mkdir -p "$KD"
-for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh open-actions.conf quick-access-terminal.conf; do
+for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
   cp "$HERE/$f" "$KD/$f"
 done
 sed -i '' "s#__HOME__#$HOME#g" "$KD/keymaps.conf"
@@ -142,7 +142,21 @@ ZSH
 fi
 if ask "Import your existing shell history into atuin?" y; then atuin import auto || true; fi
 
-# ── 8. Test ─────────────────────────────────────────────────
+# ── 8. Claude Code status line ──────────────────────────────
+step "Claude Code status line (model · context % · cost · git branch)"
+if command -v claude >/dev/null || [ -d "$HOME/.claude" ]; then
+  if ask "Show the kitty status line in Claude Code?" y; then
+    mkdir -p "$HOME/.claude"; CS="$HOME/.claude/settings.json"
+    [ -f "$CS" ] || echo '{}' > "$CS"
+    backup "$CS"
+    jq '.statusLine = {"type":"command","command":"~/.config/kitty/claude-statusline.sh"}' "$CS" > "$CS.tmp" && mv "$CS.tmp" "$CS"
+    ok "set — restart Claude Code to see it"
+  fi
+else
+  note "Claude Code not found — skipped (re-run install.sh after installing it)"
+fi
+
+# ── 9. Test ─────────────────────────────────────────────────
 step "Running tests"
 bash "$HERE/test.sh" || true
 

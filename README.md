@@ -19,6 +19,7 @@ After it finishes:
 2. Press **⌘/** — every shortcut and tool tip, searchable.
 3. Optional: set a global hotkey for the drop-down terminal in **System Settings → Keyboard → Keyboard Shortcuts → Services → General → "Quick access to kitty"**.
 4. Allow kitty's notifications when macOS asks.
+5. Restart Claude Code to see the new status line (`/context` shows the full breakdown).
 
 ## Test
 
@@ -44,10 +45,12 @@ The installer copies each file in this repo to where it belongs:
 | `~/.config/kitty/mark.sh` | ⌘⌥M highlight words |
 | `~/.config/kitty/open-actions.conf` | Clicked file links open in nvim |
 | `~/.config/kitty/quick-access-terminal.conf` | Drop-down terminal |
+| `~/.config/kitty/claude-statusline.sh` | Claude Code status line: model · context % bar · session $ · 5h limit · git branch |
 | `~/.config/yazi/yazi.toml` (from `yazi.toml`) | Show hidden files |
 | `~/Library/Application Support/lazygit/config.yml` (from `lazygit.yml`) | delta diffs, icons, theme |
 | `~/.zshrc` (kitty-tools block) | zoxide, atuin, `y`, `lg`, `rgk`, eza/bat aliases |
 | `~/.gitconfig` | delta pager, kitty difftool |
+| `~/.claude/settings.json` | `statusLine` → the script above (optional step) |
 
 ## Key shortcuts
 

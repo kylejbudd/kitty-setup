@@ -31,13 +31,13 @@ done
 for t in stern kubectx; do command -v "$t" >/dev/null && ok "$t (optional)" || note=1; done
 
 sec "kitty config"
-for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh open-actions.conf quick-access-terminal.conf; do
+for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
   [ -f "$KD/$f" ] && ok "$f" || bad "$f missing from $KD"
 done
 grep -q '__HOME__' "$KD/keymaps.conf" 2>/dev/null && bad "keymaps.conf still has __HOME__ placeholders (re-run install.sh)" || ok "paths filled in"
 dups="$(grep -oE '^map [^ ]+' "$KD/keymaps.conf" 2>/dev/null | sort | uniq -d)"
 [ -z "$dups" ] && ok "no duplicate shortcuts" || bad "duplicate shortcuts: $dups"
-for s in keys.sh project.sh diffpick.sh mark.sh; do
+for s in keys.sh project.sh diffpick.sh mark.sh claude-statusline.sh; do
   if [ ! -x "$KD/$s" ]; then bad "$s not executable (chmod +x)"
   elif bash -n "$KD/$s" 2>/dev/null; then ok "$s runs"
   else bad "$s has a syntax error"; fi
@@ -53,12 +53,17 @@ sec "Other settings"
 [ -f "$HOME/Library/Application Support/lazygit/config.yml" ] && ok "lazygit config (delta pager)" || bad "lazygit config missing"
 [ "$(git config --global core.pager)" = delta ] && ok "git uses delta" || meh "git isn't using delta (optional)"
 [ "$(git config --global diff.tool)" = kitty ] && ok "git difftool = kitty diff" || meh "git difftool isn't kitty (⌘⇧Y / ⌘⌥Y need it)"
+if [ -f "$HOME/.claude/settings.json" ]; then
+  jq -e '.statusLine.command | test("claude-statusline")' "$HOME/.claude/settings.json" >/dev/null 2>&1 \
+    && ok "Claude Code status line" || meh "Claude Code status line not set (optional — re-run install.sh)"
+fi
 grep -q '# >>> kitty-tools >>>' "$HOME/.zshrc" 2>/dev/null && ok "~/.zshrc block (z, atuin, y, lg, rgk, aliases)" || bad "~/.zshrc block missing"
 
 sec "Live checks"
 tmp="$(mktemp -d)"; ( cd "$tmp" && git init -q && echo a > f && git add f && git -c user.email=t@t -c user.name=t commit -qm t && echo b >> f
   git -c core.pager=cat diff | delta --paging=never >/dev/null 2>&1 ) && ok "delta renders a diff" || bad "delta failed on a test diff"
 rm -rf "$tmp"
+echo '{"model":{"display_name":"T"},"context_window":{"used_percentage":42},"cost":{"total_cost_usd":0.5}}' | "$KD/claude-statusline.sh" 2>/dev/null | grep -q '42%' && ok "Claude status line renders" || bad "Claude status line script failed"
 echo "hello kitty" | rg -q kitty && ok "ripgrep searches" || bad "ripgrep failed"
 zoxide query --list >/dev/null 2>&1 && ok "zoxide database" || meh "zoxide has no history yet (cd around a bit)"
 

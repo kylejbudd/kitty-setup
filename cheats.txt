@@ -88,6 +88,82 @@ z / Z | Jump with zoxide / fuzzy-find
 F1 | Help
 q | Quit
 
+## nvim · your keys (leader = space)
+space (wait) | Popup of every leader key (which-key)
+space ? | All keys for this buffer (which-key)
+space f k | Search ALL keymaps (Telescope)
+space f f | Find files
+space f g | Live grep across project
+space f s | Grep word under cursor
+space f b | Open buffers
+space f r | Recent files
+space f h | Search :help
+space e | File tree (neo-tree) toggle
+⌃⌘← (F13) | Reveal current file in tree
+⌃⌘→ (F14) | Open file from tree
+Shift+L / Shift+H | Next / previous buffer tab
+Q | Close buffer
+space b p · ⌘P | Pin buffer
+space b o | Close other buffers
+⌥ + arrows | Resize split
+g d | Go to definition
+g r | Find references
+K | Hover docs
+space r n | Rename symbol
+space c a | Code action (quick fix)
+[d / ]d | Previous / next diagnostic
+space c f | Format file
+space c m | Mason (install LSPs/tools)
+space g s / space g u | Stage / undo-stage hunk
+space g r / space g R | Reset hunk / whole file
+space g p | Preview hunk
+space g b / space g B | Blame line / toggle inline blame
+F5 · F10 · F11 · F12 | Debug: continue · over · into · out
+space d b / space d B | Breakpoint / conditional breakpoint
+space d u / space d r | Debug UI / REPL
+ctrl+space | Trigger completion (Tab / Shift+Tab to move, Enter to accept)
+⌘⇧P | Mermaid / markdown preview (peek)
+
+## nvim · essentials
+i · a · o · O | Insert before · after · new line below · above
+esc | Back to normal mode
+:w · :q · :wq · :q! | Save · quit · save+quit · quit without saving
+h j k l | Left · down · up · right
+w · b · e | Next word · back a word · end of word
+0 · ^ · $ | Line start · first char · line end
+gg · G · 42G | File top · bottom · line 42
+ctrl+d / ctrl+u | Half page down / up
+% | Jump to matching bracket
+f x / t x | Jump to / before next "x" on the line (; repeats)
+x · dd · D | Delete char · line · to end of line
+yy · p · P | Copy line · paste after · before
+u · ctrl+r | Undo · redo
+. | Repeat last change
+ciw · ci" · ci( | Change word · inside quotes · inside parens
+diw · di{ · dap | Delete word · inside braces · paragraph
+v · V · ctrl+v | Select chars · lines · block (column edit)
+> · < | Indent / outdent selection
+/text · n · N | Search · next · previous
+* | Search word under cursor
+:%s/old/new/gc | Replace all, confirm each
+qa … q · @a · @@ | Record macro a · play · replay
+ma · 'a | Set mark a · jump back to it
+ctrl+o / ctrl+i | Jump back / forward
+:sp · :vs | Split horizontal · vertical
+ctrl+w h/j/k/l | Move between splits
+:e file | Open file
+:Tutor | Built-in 30-min interactive tutorial
+
+## Claude Code
+/context | Context window: % used and what's using it
+/compact | Summarize the conversation to free up context
+/clear | Start fresh (resets context and session $)
+/statusline <what you want> | Change the bottom status line in plain English
+/statusline remove | Turn the status line off
+shift+tab | Cycle permission modes (normal · auto-accept · plan)
+esc esc | Rewind to an earlier message
+$ ~/.config/kitty/claude-statusline.sh | Status line script (model · ctx % · $ · 5h · branch)
+
 ## JSON & docs
 $ fx <file.json> | Explore JSON interactively
 $ aws sts get-caller-identity | fx | Explore any command's JSON output
