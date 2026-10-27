@@ -1,0 +1,104 @@
+# cheats.txt — tool cheat sheet shown in the ⌘/ helper alongside your kitty shortcuts.
+# Format:   ## Section            starts a group
+#           key | what it does    a key inside a tool
+#           $ command | what it does   a shell command (Enter in ⌘/ copies it)
+# Edit from ⌘/ with ctrl-e.
+
+## Playground
+$ mkdir -p /tmp/playground && cd /tmp/playground && git init -q | Make a throwaway git repo to practice in
+$ rm -rf /tmp/playground | Delete the practice repo
+
+## Highlights
+toggle_marker itext 1 a 2 b 3 c | Saved highlight set: use as the action in ⌘⌥/ (1 red, 2 orange, 3 blue)
+
+## zoxide
+$ z <name> | Jump to a folder by part of its name
+$ zi | Fuzzy-pick from every folder you've visited
+$ z - | Back to the previous folder
+
+## atuin
+Ctrl+R | Search shell history (also ⌃↵)
+Ctrl+R (again) | Cycle filter: all → machine → session → folder
+$ atuin stats | Your most-used commands
+
+## eza / bat / fd
+$ ll | List with icons + git status
+$ lt | Tree view, 2 levels
+$ bat <file> | View a file with highlighting + line numbers
+$ fd -e conf . <dir> | Find files by extension
+$ fd -H <name> ~ | Find including hidden files
+
+## ripgrep (rgk)
+$ rgk "<text>" <file-or-folder> | Search; results are clickable → nvim at that line
+$ rgk -i "<text>" . | Case-insensitive
+$ rgk -F "<text>" . | Literal text, not regex
+$ rgk --hidden "<text>" ~ | Include dotfiles (skipped by default)
+$ rgk -g "*.ts" "<text>" . | Only matching file names
+$ rgk -l "<text>" . | Just list matching files
+
+## git / delta / kitty diff
+$ git diff | Diff via delta (n / N jump between files)
+$ git log -p -3 | History with diffs via delta
+$ git difftool --dir-diff HEAD | Side-by-side kitty diff of all uncommitted changes (also ⌘⇧Y)
+$ git difftool --dir-diff --cached | kitty diff of staged changes only
+$ git difftool --dir-diff main... | kitty diff of your branch vs main
+J / K | kitty diff: next / previous file
+n / p | kitty diff: next / previous change
+j / k · space | kitty diff: scroll line · page
+f | kitty diff: search text (. / , next / prev match)
+a · = · + / - | kitty diff: all context · default · more / less
+q | kitty diff: quit
+$ git -c delta.side-by-side=true diff | delta side-by-side (n / N between files)
+
+## lazygit
+space | Stage / unstage file
+enter | Open file to stage single lines
+c | Commit
+b | Branches (n new, space checkout)
+P / p | Push / pull
+z | Undo last action
+1–5 | Switch panels
+? | All keys for this panel
+| | lazygit: cycle diff view (normal ↔ side-by-side)
+a | lazygit staging view: toggle line / whole-chunk select
+A | lazygit: amend last commit with staged changes
+s | lazygit files: stash all changes
+e / o | lazygit: edit file in nvim / open with default app
+/ | lazygit: filter the current panel
++ | lazygit: zoom panel (half → full screen)
+W | lazygit: compare against another branch/commit
+r / s / f / d | lazygit commits: reword / squash / fixup / drop
+ctrl+j / ctrl+k | lazygit commits: move commit down / up
+ctrl+z | lazygit: redo (z = undo)
+: | lazygit: run any shell command
+q | Quit
+
+## yazi
+$ y | Open yazi; cd to where you quit (also ⌘Y)
+h j k l / arrows | Move; preview on the right
+enter | Open file
+space | Select (repeat for several)
+y / x / p | Copy / cut / paste
+a | New file (end with / for a folder)
+r | Rename
+d | Move to Trash
+/ | Find in this folder
+z / Z | Jump with zoxide / fuzzy-find
+. | Show / hide dotfiles
+F1 | Help
+q | Quit
+
+## JSON & docs
+$ fx <file.json> | Explore JSON interactively
+$ aws sts get-caller-identity | fx | Explore any command's JSON output
+$ jq '.field' <file.json> | Pull fields out of JSON
+$ glow <file.md> | Render markdown
+$ glow . | Browse all markdown in a folder
+
+## Kubernetes
+$ kubectx | Pick a cluster
+$ kubectx - | Previous cluster
+$ kubens | Pick a namespace
+$ stern <app> --since 10m | Tail logs from all matching pods
+$ stern <app> -n <ns> -i error | Only lines containing "error"
+$ stern <app> -e healthcheck | Hide noisy lines
