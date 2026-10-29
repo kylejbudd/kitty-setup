@@ -31,7 +31,7 @@ done
 for t in stern kubectx; do command -v "$t" >/dev/null && ok "$t (optional)" || note=1; done
 
 sec "kitty config"
-for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
+for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh marks.conf open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
   [ -f "$KD/$f" ] && ok "$f" || bad "$f missing from $KD"
 done
 grep -q '__HOME__' "$KD/keymaps.conf" 2>/dev/null && bad "keymaps.conf still has __HOME__ placeholders (re-run install.sh)" || ok "paths filled in"

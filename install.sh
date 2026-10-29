@@ -69,7 +69,7 @@ step "kitty config → ~/.config/kitty"
 KD="$HOME/.config/kitty"
 backup "$KD"
 mkdir -p "$KD"
-for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
+for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh marks.conf open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
   cp "$HERE/$f" "$KD/$f"
 done
 sed -i '' "s#__HOME__#$HOME#g" "$KD/keymaps.conf"
