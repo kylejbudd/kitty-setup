@@ -1,6 +1,5 @@
 # tab_bar.py — kitty custom tab bar: your slanted "folder" tabs, plus a status
-# area on the right:   ⎈ kube-context   14:32
-# (it also shows AWS session time left / ● tunnel tabs if those exist)
+# area on the right:   ⎈ kube-context   AWS 3h12m   ● 2 tunnels   14:32
 #
 # Enabled by `tab_bar_style custom` in kitty.conf. Refreshes every 15 seconds.
 # Everything is read from local files (no commands run), and any error just
@@ -23,13 +22,22 @@ from kitty.tab_bar import (
     draw_tab_with_slant,
 )
 
-# Ciapre palette
-FG_DIM = 0x8A8466
-FG = 0xADA37A
-GREEN = 0xA6A65D
-YELLOW = 0xCC8A3E
-RED = 0xD33060
-BLUE = 0x2F97C6
+# Colors come from the active theme's palette (color0–15), so the status
+# area follows whatever theme you pick with ⌘⇧T. Hex values are fallbacks.
+from kitty.fast_data_types import get_options
+
+PALETTE = {"dim": (8, 0x8A8466), "green": (10, 0xA6A65D), "yellow": (3, 0xCC8A3E),
+           "red": (9, 0xD33060), "blue": (12, 0x2F97C6)}
+
+
+def pal(name):
+    idx, fallback = PALETTE[name]
+    try:
+        c = getattr(get_options(), f"color{idx}")
+        return (c.red << 16) | (c.green << 8) | c.blue
+    except Exception:
+        return fallback
+
 
 HOME = os.path.expanduser("~")
 REFRESH_SECONDS = 15.0
@@ -122,13 +130,13 @@ def aws_status():
     if exps:
         left = max(exps) - time.time()
         if left <= 0:
-            return "AWS expired", RED
+            return "AWS expired", pal("red")
         h, m = int(left // 3600), int(left % 3600 // 60)
-        return f"AWS {h}h{m:02d}m" if h else f"AWS {m}m", (YELLOW if left < 1800 else GREEN)
+        return f"AWS {h}h{m:02d}m" if h else f"AWS {m}m", (pal("yellow") if left < 1800 else pal("green"))
     # fallback: the flag your startup session's AWS login writes
     try:
         t = os.path.getmtime("/tmp/aws_login_done")
-        return "AWS ✓ " + time.strftime("%H:%M", time.localtime(t)), GREEN
+        return "AWS ✓ " + time.strftime("%H:%M", time.localtime(t)), pal("green")
     except OSError:
         return None
 
@@ -138,14 +146,14 @@ def _status_cells():
     cells = []
     ctx = kube_context()
     if ctx:
-        cells.append((f"⎈ {ctx}", RED if "prod" in ctx.lower() else BLUE))
+        cells.append((f"⎈ {ctx}", pal("red") if "prod" in ctx.lower() else pal("blue")))
     aws = aws_status()
     if aws:
         cells.append(aws)
     if _tunnels:
         label = _tunnels[0] if len(_tunnels) == 1 else f"{len(_tunnels)} tunnels"
-        cells.append((f"● {label}", GREEN))
-    cells.append((time.strftime("%H:%M"), FG_DIM))
+        cells.append((f"● {label}", pal("green")))
+    cells.append((time.strftime("%H:%M"), pal("dim")))
     return cells
 
 

@@ -28,11 +28,11 @@ KW=$(( COLS - DW - 30 ))           # the rest goes to keys/commands (~20 for sec
 [ "$KW" -gt 64 ] && KW=64
 
 # Ciapre colors
-Y=$'\033[38;2;204;138;62m'   # orange
-G=$'\033[38;2;166;166;93m'   # green
-C=$'\033[38;2;47;151;198m'   # blue
-F=$'\033[38;2;173;163;122m'  # foreground
-D=$'\033[38;2;100;100;100m'  # dim
+Y=$'\033[33m'   # orange
+G=$'\033[92m'   # green
+C=$'\033[94m'   # blue
+F=$'\033[39m'  # foreground
+D=$'\033[90m'  # dim
 B=$'\033[1m'; R=$'\033[0m'
 
 # ── helpers ──────────────────────────────────────────────────
@@ -274,8 +274,8 @@ browse_fzf() {
             --delimiter=$'\t' --with-nth=1 \
             --prompt='  ⌨  ' --header="$header" \
             --preview='printf "%s" {6}' --preview-window='down:2:wrap' \
-            --color='fg:#ada37a,bg:#181c27,hl:#cc8a3e,fg+:#f3f3f3,bg+:#2b3040,hl+:#dcde7b' \
-            --color='info:#555555,prompt:#2f97c6,pointer:#d33060,header:#8a8466,border:#2b3040,preview-fg:#8a8466' \
+            --color='fg:-1,bg:-1,hl:3,fg+:15,bg+:8,hl+:11' \
+            --color='info:8,prompt:12,pointer:9,header:8,border:8,preview-fg:8' \
             --expect=ctrl-a,ctrl-d,ctrl-e,enter)" || return 0
     key="$(printf '%s\n' "$out" | sed -n 1p)"
     row="$(printf '%s\n' "$out" | sed -n 2p)"

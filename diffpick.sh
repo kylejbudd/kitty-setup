@@ -14,8 +14,8 @@ LW=$(( COLS * 55 / 100 - 6 ))
 KITTEN="$(command -v kitten || echo /Applications/kitty.app/Contents/MacOS/kitten)"
 
 E=$'\033'; R="$E[0m"; B="$E[1m"
-Y="$E[38;2;204;138;62m"; G="$E[38;2;166;166;93m"; C="$E[38;2;47;151;198m"
-RED="$E[38;2;211;48;96m"; F="$E[38;2;173;163;122m"; D="$E[38;2;120;120;120m"
+Y="$E[33m"; G="$E[92m"; C="$E[94m"
+RED="$E[91m"; F="$E[39m"; D="$E[90m"
 
 # Rows: display \t X \t Y \t path
 rows() {
@@ -81,8 +81,8 @@ while :; do
       --preview="$PREVIEW" --preview-window='right:45%:wrap' \
       --bind 'ctrl-/:change-preview-window(down,75%,wrap|right,45%,wrap)' \
       --expect=ctrl-s,ctrl-a,ctrl-r,enter \
-      --color='fg:#ada37a,bg:#181c27,hl:#cc8a3e,fg+:#f3f3f3,bg+:#2b3040,hl+:#dcde7b' \
-      --color='info:#555555,prompt:#2f97c6,pointer:#d33060,header:#8a8466,border:#2b3040')" || exit 0
+      --color='fg:-1,bg:-1,hl:3,fg+:15,bg+:8,hl+:11' \
+      --color='info:8,prompt:12,pointer:9,header:8,border:8')" || exit 0
   key="$(printf '%s\n' "$out" | sed -n 1p)"
   row="$(printf '%s\n' "$out" | sed -n 2p)"
   [ -z "$row" ] && continue

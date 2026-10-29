@@ -8,8 +8,8 @@ K="$(command -v kitten || echo /Applications/kitty.app/Contents/MacOS/kitten)"
 if [ "$1" = clear ]; then rm -f "${TMPDIR:-/tmp}/kitty-marks-$2"; exit 0; fi
 WIN="$1"; LIST="${TMPDIR:-/tmp}/kitty-marks-$WIN"
 
-B=$'\033[38;2;47;151;198m'; D=$'\033[38;2;110;110;110m'; R=$'\033[0m'
-RED=$'\033[48;2;171;56;52m\033[38;2;243;243;243m'; ORG=$'\033[48;2;204;138;62m\033[38;2;24;28;39m'; BLU=$'\033[48;2;47;151;198m\033[38;2;24;28;39m'
+B=$'\033[94m'; D=$'\033[90m'; R=$'\033[0m'
+RED=$'\033[41m\033[97m'; ORG=$'\033[43m\033[30m'; BLU=$'\033[44m\033[30m'
 
 echo; echo "  ${B}Highlight what?${R} ${D}(case-insensitive · Enter to cancel)${R}"
 if [ -s "$LIST" ]; then

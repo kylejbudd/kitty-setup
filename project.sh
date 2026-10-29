@@ -15,7 +15,7 @@ find_kitten() {
   done
 }
 
-G=$'\033[38;2;166;166;93m'; D=$'\033[38;2;120;120;120m'; R=$'\033[0m'
+G=$'\033[92m'; D=$'\033[90m'; R=$'\033[0m'
 
 # rows: display \t relative-path \t kind
 list() {
@@ -45,8 +45,8 @@ if command -v fzf >/dev/null 2>&1; then
           --header='enter: open in new tab · esc: cancel   (● git repo · ○ local folder)' \
           --preview="cd '$ROOT'/{2} 2>/dev/null && { git log --oneline -8 --color=always 2>/dev/null || ls -la; }" \
           --preview-window='down:9' \
-          --color='fg:#ada37a,bg:#181c27,hl:#cc8a3e,fg+:#f3f3f3,bg+:#2b3040,hl+:#dcde7b' \
-          --color='info:#555555,prompt:#2f97c6,pointer:#d33060,header:#8a8466,border:#2b3040' \
+          --color='fg:-1,bg:-1,hl:3,fg+:15,bg+:8,hl+:11' \
+          --color='info:8,prompt:12,pointer:9,header:8,border:8' \
         | cut -f2)"
 else
   repos=(); while IFS=$'\t' read -r _ r _; do repos+=("$r"); done < <(list)

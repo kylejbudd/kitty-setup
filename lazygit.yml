@@ -5,12 +5,6 @@ gui:
   nerdFontsVersion: "3" # file icons (RobotoMono Nerd Font)
   showFileTree: true # files grouped by folder (toggle with `)
   sidePanelWidth: 0.3
-  theme: # Ciapre-ish
-    activeBorderColor: ["#cc8a3e", bold]
-    inactiveBorderColor: ["#2b3040"]
-    selectedLineBgColor: ["#2b3040"]
-    optionsTextColor: ["#2f97c6"]
-    unstagedChangesColor: ["#d33060"]
 git:
   # Diffs through delta: green/red backgrounds + syntax highlighting.
   # Press | in lazygit to cycle: normal → side-by-side.
