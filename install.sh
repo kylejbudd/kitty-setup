@@ -72,6 +72,7 @@ mkdir -p "$KD"
 for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh marks.conf open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
   cp "$HERE/$f" "$KD/$f"
 done
+mkdir -p "$KD/themes" && cp "$HERE"/themes/*.conf "$KD/themes/"   # extra themes for ⌘⇧T
 sed -i '' "s#__HOME__#$HOME#g" "$KD/keymaps.conf"
 # PATH for things launched from kitty
 sed -i '' "s#^env PATH=.*#env PATH=$BREW_PREFIX/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin#" "$KD/kitty.conf"

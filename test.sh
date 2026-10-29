@@ -34,6 +34,7 @@ sec "kitty config"
 for f in kitty.conf keymaps.conf ciapre.conf tab_bar.py keys.sh cheats.txt project.sh diffpick.sh mark.sh marks.conf open-actions.conf quick-access-terminal.conf claude-statusline.sh; do
   [ -f "$KD/$f" ] && ok "$f" || bad "$f missing from $KD"
 done
+n=$(ls "$KD"/themes/*.conf 2>/dev/null | wc -l | tr -d ' '); [ "$n" -ge 10 ] && ok "$n extra themes for ⌘⇧T" || meh "extra themes missing from $KD/themes"
 grep -q '__HOME__' "$KD/keymaps.conf" 2>/dev/null && bad "keymaps.conf still has __HOME__ placeholders (re-run install.sh)" || ok "paths filled in"
 dups="$(grep -oE '^map [^ ]+' "$KD/keymaps.conf" 2>/dev/null | sort | uniq -d)"
 [ -z "$dups" ] && ok "no duplicate shortcuts" || bad "duplicate shortcuts: $dups"

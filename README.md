@@ -38,6 +38,8 @@ The installer copies each file in this repo to where it belongs:
 | `~/.config/kitty/kitty.conf` | Font, splits layout, tab bar, notifications |
 | `~/.config/kitty/keymaps.conf` | All shortcuts (what ⌘/ reads; add more with ⌘⌥/) |
 | `~/.config/kitty/ciapre.conf` | Colors |
+| `~/.config/kitty/marks.conf` | Highlight colors (kept separate so ⌘⇧T doesn't touch them) |
+| `~/.config/kitty/themes/` | 10 extra themes for ⌘⇧T (listed under **User**): Nordic, Aura, Oldworld, Embark, Bamboo, Melange Dark, Cyberdream, Cyberdream Muted, Lackluster, Tokyodark |
 | `~/.config/kitty/tab_bar.py` | Folder tabs + status (kube context, clock) |
 | `~/.config/kitty/keys.sh` · `cheats.txt` | ⌘/ help page and its tool cheat sheet |
 | `~/.config/kitty/diffpick.sh` | ⌘⌥Y changed-files picker |
