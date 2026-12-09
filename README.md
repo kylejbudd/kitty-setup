@@ -1,12 +1,12 @@
-# kitty home setup
+# kitty setup
 
 kitty with the Ciapre theme, slanted folder tabs with a status bar, a searchable shortcut + tool cheat sheet, and lazygit, yazi, delta, zoxide, atuin, ripgrep, fzf and friends — wired together. Work-only pieces (AWS login, bastion tunnels, work startup tabs) are left out.
 
 ## Install (macOS)
 
 ```bash
-git clone https://github.com/Mr-Takagi/kitty-home-setup.git
-cd kitty-home-setup
+git clone https://github.com/Mr-Takagi/kitty-setup.git
+cd kitty-setup
 bash install.sh                     # asks before each step
 # or: bash install.sh --yes         # accept all defaults
 ```
