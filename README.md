@@ -1,6 +1,6 @@
 # kitty setup
 
-kitty with the Ciapre theme, slanted folder tabs with a status bar, a searchable shortcut + tool cheat sheet, and lazygit, yazi, delta, zoxide, atuin, ripgrep, fzf and friends — wired together. Work-only pieces (AWS login, bastion tunnels, work startup tabs) are left out.
+kitty with the Ciapre theme, slanted folder tabs with a status bar, a searchable shortcut + tool cheat sheet, and lazygit, yazi, delta, zoxide, atuin, ripgrep, fzf and friends — wired together.
 
 ## Repo layout
 
