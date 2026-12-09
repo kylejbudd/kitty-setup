@@ -2,16 +2,31 @@
 
 kitty with the Ciapre theme, slanted folder tabs with a status bar, a searchable shortcut + tool cheat sheet, and lazygit, yazi, delta, zoxide, atuin, ripgrep, fzf and friends — wired together. Work-only pieces (AWS login, bastion tunnels, work startup tabs) are left out.
 
+## Repo layout
+
+```
+kitty/      kitty.conf, keymaps.conf, ciapre.conf, marks.conf, open-actions.conf,
+            quick-access-terminal.conf, tab_bar.py, cheats.txt, themes/
+tools/      keys.py, project.py, diffpick.py, mark.py, claude_statusline.py,
+            kitty_common.py (shared helpers)
+external/   yazi.toml, lazygit.yml
+install.py, test.py, README.md
+```
+
+`install.py` copies everything from `kitty/` and `tools/` flat into `~/.config/kitty`
+(and `external/` into their own app config folders) — the folders here are just for
+organizing the repo, nothing changes about where files end up installed.
+
 ## Install (macOS)
 
 ```bash
 git clone https://github.com/Mr-Takagi/kitty-setup.git
 cd kitty-setup
-bash install.sh                     # asks before each step
-# or: bash install.sh --yes         # accept all defaults
+python3 install.py                  # asks before each step
+# or: python3 install.py --yes     # accept all defaults
 ```
 
-It installs Homebrew (if missing), kitty, the RobotoMono Nerd Font and the tools, copies the configs, sets up git and `~/.zshrc`, then runs `test.sh`. Anything it replaces is backed up next to the original as `*.backup-<date>`.
+It installs Homebrew (if missing), kitty, the RobotoMono Nerd Font and the tools, copies the configs, sets up git and `~/.zshrc`, then runs `test.py`. Anything it replaces is backed up next to the original as `*.backup-<date>`.
 
 After it finishes:
 
@@ -24,7 +39,7 @@ After it finishes:
 ## Test
 
 ```bash
-bash test.sh
+python3 test.py
 ```
 
 Checks apps, font, tools, config files, scripts, git and zsh setup, runs a few live checks, then prints a checklist of things to try inside kitty.
@@ -41,13 +56,14 @@ The installer copies each file in this repo to where it belongs:
 | `~/.config/kitty/marks.conf` | Highlight colors (kept separate so ⌘⇧T doesn't touch them) |
 | `~/.config/kitty/themes/` | 10 extra themes for ⌘⇧T (listed under **User**): Nordic, Aura, Oldworld, Embark, Bamboo, Melange Dark, Cyberdream, Cyberdream Muted, Lackluster, Tokyodark |
 | `~/.config/kitty/tab_bar.py` | Folder tabs + status (kube context, clock) |
-| `~/.config/kitty/keys.sh` · `cheats.txt` | ⌘/ help page and its tool cheat sheet |
-| `~/.config/kitty/diffpick.sh` | ⌘⌥Y changed-files picker |
-| `~/.config/kitty/project.sh` | ⌘⇧O repo picker |
-| `~/.config/kitty/mark.sh` | ⌘⌥M highlight words |
+| `~/.config/kitty/keys.py` · `cheats.txt` | ⌘/ help page and its tool cheat sheet |
+| `~/.config/kitty/diffpick.py` | ⌘⌥Y changed-files picker |
+| `~/.config/kitty/project.py` | ⌘⇧O repo picker |
+| `~/.config/kitty/mark.py` | ⌘⌥M highlight words |
 | `~/.config/kitty/open-actions.conf` | Clicked file links open in nvim |
 | `~/.config/kitty/quick-access-terminal.conf` | Drop-down terminal |
-| `~/.config/kitty/claude-statusline.sh` | Claude Code status line: model · context % bar · session $ · 5h limit · git branch |
+| `~/.config/kitty/kitty_common.py` | Shared helpers the `.py` tools import |
+| `~/.config/kitty/claude_statusline.py` | Claude Code status line: model · context % bar · session $ · 5h limit · git branch |
 | `~/.config/yazi/yazi.toml` (from `yazi.toml`) | Show hidden files |
 | `~/Library/Application Support/lazygit/config.yml` (from `lazygit.yml`) | delta diffs, icons, theme |
 | `~/.zshrc` (kitty-tools block) | zoxide, atuin, `y`, `lg`, `rgk`, eza/bat aliases |
@@ -76,5 +92,5 @@ Restore any `*.backup-<date>` copy the installer made, and delete the `# >>> kit
 ## Update later
 
 ```bash
-cd kitty-home-setup && git pull && bash install.sh
+cd kitty-setup && git pull && python3 install.py
 ```

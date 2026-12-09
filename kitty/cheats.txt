@@ -162,7 +162,7 @@ ctrl+w h/j/k/l | Move between splits
 /statusline remove | Turn the status line off
 shift+tab | Cycle permission modes (normal · auto-accept · plan)
 esc esc | Rewind to an earlier message
-$ ~/.config/kitty/claude-statusline.sh | Status line script (model · ctx % · $ · 5h · branch)
+$ ~/.config/kitty/claude_statusline.py | Status line script (model · ctx % · $ · 5h · branch)
 
 ## JSON & docs
 $ fx <file.json> | Explore JSON interactively
